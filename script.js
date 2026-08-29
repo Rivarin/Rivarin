@@ -1,4 +1,4 @@
-const logo = document.getElementById('main-logo');
+﻿const logo = document.getElementById('main-logo');
 const audio = document.getElementById('bgm');
 const text = document.getElementById('top-text');
 const iconsContainer = document.getElementById('icons-container');
@@ -24,13 +24,16 @@ function playTrack(index) {
 
     audio.currentTime = 0;
     audio.play();
-    text.textContent = "Currently Playing: " + songName;
+    text.textContent = "🎵 Currently Playing: " + songName + " 🎵";
 
     logo.classList.add('logo-pulsing');
     text.classList.add('text-move-center');
 
-    iconsContainer.classList.add('hidden-view');
-    controlsContainer.classList.remove('hidden-view');
+    iconsContainer.classList.remove('fade-in-links');
+    iconsContainer.classList.add('fade-out-links');
+
+    controlsContainer.classList.remove('fade-out-links');
+    controlsContainer.classList.add('fade-in-links');
 }
 
 logo.addEventListener('click', () => {
@@ -53,8 +56,11 @@ function stopMusic() {
     logo.classList.remove('logo-pulsing');
     text.classList.remove('text-move-center');
 
-    controlsContainer.classList.add('hidden-view');
-    iconsContainer.classList.remove('hidden-view');
+    controlsContainer.classList.remove('fade-in-links');
+    controlsContainer.classList.add('fade-out-links');
+
+    iconsContainer.classList.remove('fade-out-links');
+    iconsContainer.classList.add('fade-in-links');
 }
 
 audio.addEventListener('ended', () => {
