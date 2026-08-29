@@ -1,5 +1,4 @@
-body 
-{
+body {
     margin: 0;
     background-color: #ef9385;
     background-image: url('Images/RinBG.png');
@@ -9,8 +8,7 @@ body
     animation: scrollBackground 50s linear infinite;
 }
 
-.loading-screen 
-{
+.loading-screen {
     position: fixed;
     top: 0;
     left: 0;
@@ -26,8 +24,7 @@ body
     animation: fadeOutLoader 0.5s ease-in-out 1s forwards;
 }
 
-.progress-bar-container 
-{
+.progress-bar-container {
     width: 90%;
     max-width: 500px;
     height: 36px;
@@ -37,8 +34,7 @@ body
     box-sizing: border-box;
 }
 
-.progress-bar-fill 
-{
+.progress-bar-fill {
     height: 100%;
     background-color: #ef9385;
     border-radius: 4px;
@@ -46,8 +42,7 @@ body
     animation: fillProgress 1s ease-in-out forwards;
 }
 
-.loading-text 
-{
+.loading-text {
     margin: 0;
     font-weight: 700;
     font-size: 18px;
@@ -55,8 +50,7 @@ body
     color: #ef9385;
 }
 
-.layout 
-{
+.layout {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
@@ -64,8 +58,7 @@ body
     box-sizing: border-box;
 }
 
-.top-bar 
-{
+.top-bar {
     width: 100%;
     background-color: #87382d;
     padding: 0 40px;
@@ -78,8 +71,7 @@ body
     height: 100vh;
 }
 
-.top-bar-content 
-{
+.top-bar-content {
     width: 100%;
     height: 60px;
     display: flex;
@@ -89,19 +81,16 @@ body
     opacity: 0;
 }
 
-#top-text 
-{
+#top-text {
     transition: transform 0.6s cubic-bezier(0.77, 0, 0.175, 1);
     transform: translateX(0);
 }
 
-.text-move-center 
-{
+.text-move-center {
     transform: translateX(calc(50vw - 50% - 40px)) !important;
 }
 
-.top-bar p 
-{
+.top-bar p {
     margin: 0;
     font-weight: 600;
     font-size: 20px;
@@ -109,8 +98,7 @@ body
     color: #ef9385;
 }
 
-.main 
-{
+.main {
     flex: 1;
     padding: 20px 20px 100px 20px;
     display: flex;
@@ -121,108 +109,130 @@ body
     box-sizing: border-box;
 }
 
-.main-logo 
-{
+.main-logo {
     width: 400px;
     height: auto;
     display: block;
     margin: 0 auto;
 }
 
-.main-bottom 
-{
+.main-bottom {
+    position: relative;
     display: flex;
-    flex-direction: row;
-    align-items: center;
     justify-content: center;
-    gap: 30px;
+    align-items: center;
     margin-top: 40px;
+    min-height: 100px;
 }
 
-.itch-link 
-{
+.bottom-view {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    width: 100%;
+}
+
+.hidden-view {
+    display: none !important;
+}
+
+.itch-link {
     display: flex;
     justify-content: center;
     align-items: center;
     text-decoration: none;
 }
 
-.itch-icon 
-{
+.itch-icon {
     width: 200px;
     height: auto;
     display: block;
     transition: transform 0.2s ease;
 }
 
-    .itch-icon:hover 
-    {
+    .itch-icon:hover {
         transform: scale(1.1);
     }
 
-@keyframes scrollBackground 
-{
-    from 
-    {
+.curseForge-icon {
+    width: 300px;
+    height: auto;
+    display: block;
+    transition: transform 0.2s ease;
+}
+
+    .curseForge-icon:hover {
+        transform: scale(1.1);
+    }
+
+.next-btn {
+    background-color: #87382d;
+    color: #ef9385;
+    border: 2px solid #ef9385;
+    padding: 12px 24px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+    .next-btn:hover {
+        transform: scale(1.05);
+        background-color: #6f2e24;
+    }
+
+@keyframes scrollBackground {
+    from {
         background-position: 0 0;
     }
 
-    to 
-    {
+    to {
         background-position: 1920px 1080px;
     }
 }
 
-@keyframes swipeUp 
-{
-    from 
-    {
+@keyframes swipeUp {
+    from {
         height: 100vh;
     }
 
-    to 
-    {
+    to {
         height: 60px;
     }
 }
 
-@keyframes fadeInText 
-{
-    from 
-    {
+@keyframes fadeInText {
+    from {
         opacity: 0;
     }
 
-    to 
-    {
+    to {
         opacity: 1;
     }
 }
 
-@keyframes fadeOutLoader 
-{
-    from 
-    {
+@keyframes fadeOutLoader {
+    from {
         opacity: 1;
         visibility: visible;
     }
 
-    to 
-    {
+    to {
         opacity: 0;
         visibility: hidden;
     }
 }
 
-@keyframes fillProgress 
-{
-    from 
-    {
+@keyframes fillProgress {
+    from {
         width: 0%;
     }
 
-    to 
-    {
+    to {
         width: 100%;
     }
 }
@@ -231,118 +241,100 @@ body
     animation: musicHeartbeat 0.5s ease-in-out infinite;
 }
 
-@keyframes musicHeartbeat 
-{
-    0% 
-    {
+@keyframes musicHeartbeat {
+    0% {
         transform: scale(1);
     }
 
-    30% 
-    {
+    30% {
         transform: scale(1.01);
     }
 
-    60% 
-    {
+    60% {
         transform: scale(0.99);
     }
 
-    100% 
-    {
+    100% {
         transform: scale(1);
     }
 }
 
-.fade-out-links 
-{
+.fade-out-links {
     animation: fadeOutEffect 0.4s ease-in-out forwards;
 }
 
-.fade-in-links 
-{
+.fade-in-links {
     animation: fadeInEffect 0.4s ease-in-out forwards;
 }
 
-@keyframes fadeOutEffect 
-{
-    from 
-    {
+@keyframes fadeOutEffect {
+    from {
         opacity: 1;
         visibility: visible;
     }
 
-    to 
-    {
+    to {
         opacity: 0;
         visibility: hidden;
     }
 }
 
-@keyframes fadeInEffect 
-{
-    from 
-    {
+@keyframes fadeInEffect {
+    from {
         opacity: 0;
         visibility: hidden;
     }
 
-    to 
-    {
+    to {
         opacity: 1;
         visibility: visible;
     }
 }
 
-@media (max-width: 768px) 
-{
-    .top-bar 
-    {
+@media (max-width: 768px) {
+    .top-bar {
         animation: swipeUpMobile 0.8s cubic-bezier(0.77, 0, 0.175, 1) 1s forwards;
     }
 
-    .top-bar-content 
-    {
+    .top-bar-content {
         flex-direction: column;
         justify-content: space-between;
         height: auto;
         padding: 5px 0;
     }
 
-    .top-bar p 
-    {
+    .top-bar p {
         padding: 10px 0;
         font-size: 16px;
         text-align: center;
     }
 
-    .layout 
-    {
+    .layout {
         padding-top: 85px;
     }
 
-    .main-logo 
-    {
+    .main-logo {
         width: 85%;
         max-width: 300px;
         pointer-events: none !important;
         cursor: default !important;
     }
 
-    .main-bottom 
-    {
+    .main-bottom {
         flex-direction: column;
         gap: 20px;
         margin-top: 30px;
     }
 
-    .itch-icon
-    {
+    .bottom-view {
+        flex-direction: column;
+    }
+
+    .itch-icon {
         width: 160px;
     }
 
-    @keyframes swipeUpMobile 
-    {
+    @keyframes swipeUpMobile {
         from {
             max-height: 100vh;
         }
